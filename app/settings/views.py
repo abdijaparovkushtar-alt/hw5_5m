@@ -1,9 +1,13 @@
-from rest_framework.response import Response
-from rest_framework.views import APIView
+from rest_framework.generics import ListAPIView, CreateAPIView,\
+RetrieveAPIView, UpdateAPIView, DestroyAPIView
 
-class HelloView(APIView):
-    def get(self, request):
-        return Response({
-            "status" : "success",
-            "message" : "Hello world"  
-        })
+from app.settings.models import Category
+from app.settings.serializers import CategorySerializers
+
+class CategoryAPIView(ListAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializers
+
+class CategoryCreateAPIView(CreateAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializers
