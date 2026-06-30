@@ -9,5 +9,7 @@ class CategoryAPIView(ListAPIView):
     serializer_class = CategorySerializers
 
 class ProductListAPIView(ListAPIView):
-    queryset = Product.objects.all()
+    queryset = Product.objects.prefetch_related(
+        "product_images"
+        ).select_related("category")
     serializer_class = ProductSerializer
