@@ -1,8 +1,8 @@
 from django.urls import path
 
-from app.settings.views import CategoryAPIView, CategoryCreateAPIView
+from app.settings.views import CategoryAPIView, ProductListAPIView
 
 urlpatterns = [
     path("category-list", CategoryAPIView.as_view(), name="category-list"),
-    path("category-create", CategoryCreateAPIView.as_view(), name="category-create"),
+    path("product-list", ProductListAPIView.as_view(), name="product-list"),
 ]
