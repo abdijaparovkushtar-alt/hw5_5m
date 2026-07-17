@@ -6,7 +6,7 @@ class CategorySerializers(serializers.ModelSerializer):
     class Meta:
         model = Category
         fields = (
-            "name", "image"
+            "id", "name", "image"
         )
 
 class ProductImageSerializers(serializers.ModelSerializer):
